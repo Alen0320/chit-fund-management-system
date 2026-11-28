@@ -1,0 +1,6 @@
+{
+  "properties": [
+    { "name": "admin.username", "type": "java.lang.String", "description": "Admin login username." },
+    { "name": "admin.password", "type": "java.lang.String", "description": "Admin login password." }
+  ]
+}
