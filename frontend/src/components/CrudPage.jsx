@@ -44,6 +44,7 @@ export default function CrudPage({
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [options, setOptions] = useState({});
+  const [suggestions, setSuggestions] = useState({});
   const [message, setMessage] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -63,6 +64,14 @@ export default function CrudPage({
   
   useEffect(() => {
     loadRows();
+    fields.filter((f) => f.suggestFrom).forEach(async (f) => {
+      try {
+        const res = await api.get(f.suggestFrom.url);
+        setSuggestions((prev) => ({ ...prev, [f.name]: res.data }));
+      } catch (err) {
+        setMessage({ type: "error", text: getErrorMessage(err) });
+      }
+    });
     fields.filter((f) => f.optionsFrom).forEach(async (f) => {
       try {
         const res = await api.get(f.optionsFrom.url);
@@ -103,7 +112,10 @@ export default function CrudPage({
     if (field.type === "select" && field.name.endsWith(".id") && raw !== "") {
       value = Number(raw);
     }
-    setForm((prev) => setValue(prev, field.name, value));
+    // picking a suggestion also fills the related fields
+    const match = field.suggestFrom
+      && (suggestions[field.name] || []).find((s) => s[field.suggestFrom.key] === value);
+    setForm((prev) => ({ ...setValue(prev, field.name, value), ...(match ? field.suggestFrom.fill(match) : {}) }));
   }
 
   async function handleSubmit(e) {
@@ -165,6 +177,19 @@ export default function CrudPage({
     if (field.type === "textarea") {
       return <textarea rows="2" value={value} required={field.required}
                        onChange={(e) => handleChange(field, e.target.value)} />;
+    }
+
+    if (field.suggestFrom) {
+      const listId = `${field.name}-list`;
+      return (
+        <>
+          <input list={listId} value={value} required={field.required} placeholder="Type or pick a template"
+                 onChange={(e) => handleChange(field, e.target.value)} />
+          <datalist id={listId}>
+            {(suggestions[field.name] || []).map((s) => <option key={s.id} value={s[field.suggestFrom.key]} />)}
+          </datalist>
+        </>
+      );
     }
 
     return (

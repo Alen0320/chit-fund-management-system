@@ -39,6 +39,9 @@ public class MonthlyCollection {
     @NotBlank(message = "Payment mode is required")
     private String paymentMode;
 
+    private String agent;
+    private String receivedBy;
+
     // PAID or PENDING
     @NotBlank(message = "Payment status is required")
     private String paymentStatus;

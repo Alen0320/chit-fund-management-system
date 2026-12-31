@@ -37,8 +37,23 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, String>> handleIntegrity(DataIntegrityViolationException ex) {
-        return build(HttpStatus.CONFLICT,
-                "This action conflicts with existing data (duplicate name, or the record is used elsewhere).");
+        return build(HttpStatus.CONFLICT, explain(String.valueOf(ex.getMostSpecificCause().getMessage())));
+    }
+
+    // Turns the MySQL error into a message that says what to fix.
+    private String explain(String cause) {
+        if (cause.startsWith("Duplicate entry")) {
+            String[] parts = cause.split("'");
+            return "'" + (parts.length > 1 ? parts[1] : "This value") + "' already exists. Use a different name.";
+        }
+        if (cause.contains("foreign key constraint fails")) {
+            String usedBy = cause.contains("`monthly_collections`") ? "collection/payment records"
+                    : cause.contains("`auctions`") ? "auction records"
+                    : cause.contains("`members`") ? "enrolled members"
+                    : "other records";
+            return "Cannot delete: this record still has " + usedBy + ". Delete or move those first.";
+        }
+        return "The data could not be saved: " + cause;
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

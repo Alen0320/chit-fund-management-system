@@ -7,6 +7,8 @@ import Members from "./pages/Members.jsx";
 import Auctions from "./pages/Auctions.jsx";
 import Collections from "./pages/Collections.jsx";
 import Enrollments from "./pages/Enrollments.jsx";
+import Templates from "./pages/Templates.jsx";
+import Payments from "./pages/Payments.jsx";
 
 
 function Protected({ children }) {
@@ -31,6 +33,8 @@ export default function App() {
       <Route path="/enrollments" element={<Protected><Enrollments /></Protected>} />
       <Route path="/auctions" element={<Protected><Auctions /></Protected>} />
       <Route path="/collections" element={<Protected><Collections /></Protected>} />
+      <Route path="/templates" element={<Protected><Templates /></Protected>} />
+      <Route path="/payments" element={<Protected><Payments /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

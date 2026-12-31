@@ -12,7 +12,18 @@ const columns = [
 ];
 
 const fields = [
-  { name: "groupName", label: "Group Name", required: true },
+  { name: "groupName", label: "Group Name", required: true,
+    suggestFrom: {
+      url: "/templates",
+      key: "name",
+      fill: (t) => ({
+        templateName: t.name,
+        chitAmount: t.schemeAmount,
+        numberOfMembers: t.members,
+        durationMonths: t.installments,
+        monthlyInstallment: Math.round((t.schemeAmount / t.members) * 100) / 100,
+      }),
+    } },
   { name: "chitAmount", label: "Chit Amount", type: "number", min: 1, step: "0.01", required: true },
   { name: "monthlyInstallment", label: "Monthly Installment", type: "number", min: 1, step: "0.01", required: true },
   { name: "numberOfMembers", label: "Number of Members", type: "number", min: 1, required: true },

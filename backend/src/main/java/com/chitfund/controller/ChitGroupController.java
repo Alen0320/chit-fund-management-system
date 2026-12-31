@@ -53,6 +53,7 @@ public class ChitGroupController {
         group.setDurationMonths(incoming.getDurationMonths());
         group.setStartDate(incoming.getStartDate());
         group.setStatus(incoming.getStatus());
+        group.setTemplateName(incoming.getTemplateName());
         return groupRepo.save(group);
     }
 

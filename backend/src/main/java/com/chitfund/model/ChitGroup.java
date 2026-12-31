@@ -41,6 +41,8 @@ public class ChitGroup {
     @NotNull(message = "Start date is required")
     private LocalDate startDate;
 
+    private String templateName;
+
     // ACTIVE, UPCOMING or COMPLETED
     @NotBlank(message = "Status is required")
     private String status;

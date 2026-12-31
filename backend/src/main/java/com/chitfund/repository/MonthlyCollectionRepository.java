@@ -18,5 +18,8 @@ public interface MonthlyCollectionRepository extends JpaRepository<MonthlyCollec
     @Query("select coalesce(sum(c.installmentAmount), 0) from MonthlyCollection c where c.paymentStatus = :status")
     BigDecimal totalByStatus(@Param("status") String status);
 
+    java.util.List<MonthlyCollection> findByMemberIdAndChitGroupIdAndPaymentStatusOrderByPaymentDateAscIdAsc(
+            Long memberId, Long groupId, String status);
+
     long countByPaymentStatus(String status);
 }

@@ -18,6 +18,8 @@ export default function Navbar() {
         <NavLink to="/enrollments">Enrollment</NavLink>
         <NavLink to="/auctions">Auctions</NavLink>
         <NavLink to="/collections">Collections</NavLink>
+        <NavLink to="/templates">Templates</NavLink>
+        <NavLink to="/payments">Payments</NavLink>
       </nav>
       <button className="btn btn-light" onClick={handleLogout}>Logout</button>
     </header>
